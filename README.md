@@ -10,16 +10,21 @@ MecCog Step 1 submission.
 
 ## 1. Who did the work
 
-A person and an agent (`both`). One human team leader set the task, the scope and the rules, and reviewed the output. One orchestrating agent did the searching, ranking, full-text retrieval and review, and assembled the sheet. It handed per-paper extraction to eight sub-agents running the same model. Each sub-agent got one or two papers and the same written brief (`prompts/EXTRACTION_BRIEF.md`). The orchestrator then checked every sub-agent's rows (section 5) and corrected them before assembly. The human's checks are listed in section 5.
+A person and an agent (`both`). One human team leader set the task, the scope and the rules, and reviewed the output. One orchestrating agent did the searching, ranking, full-text retrieval and review, and assembled the sheet. It handed per-paper extraction to eight sub-agents (models in section 2). Each sub-agent got one or two papers and the same written brief (`prompts/EXTRACTION_BRIEF.md`). The orchestrator then checked every sub-agent's rows (section 5) and corrected them before assembly. The human's checks are listed in section 5.
 
 ## 2. Model and version
 
-- Orchestrator: `claude-opus-5-5` (Anthropic), run in Claude Code (desktop app).
-- Extraction sub-agents (8): `claude-opus-5-5`, run in the same Claude Code session.
-- Gap-targeted search rounds 3 to 7, the referee pass and the extraction and review of the round 8 and round 9 papers, and the round 9 screen: `claude-opus-5-5`, in a second Claude Code session started by the orchestrator. It worked from the same written rules and state files, and the orchestrator re-checked its results (row checks, validator, counts) before they were accepted. Row changes from the referee pass were applied only after the team leader approved them.
+Method sheet value: `claude-opus-5-5; claude-opus-5; claude-sonnet-5-5; claude-haiku-5-5`. All in Claude Code (desktop app), Anthropic models.
+
+- Orchestrator: `claude-opus-5-5` throughout.
+- Extraction sub-agents (8): `claude-opus-5-5`, except one that ran partly on `claude-opus-5` (9 of its 41 messages).
+- Gap-targeted search rounds 3 to 7, the referee pass and the extraction and review of the round 8 and round 9 papers, and the round 9 screen: recorded at the time as `claude-opus-5-5`, in a second Claude Code session started by the orchestrator. That session's transcript is no longer on disk, so its model could not be re-checked. It worked from the same written rules and state files, and the orchestrator re-checked its results (row checks, validator, counts) before they were accepted. Row changes from the referee pass were applied only after the team leader approved them.
 - Rounds 10 to 22 (search, extraction and review, including every paper and thesis added from round 10 on): the orchestrator.
-- Full blind audit (section 5, 2026-11-23): five blind coders and four referees, each `claude-opus-5-5` as a sub-agent of the orchestrator. Two of them (the group 3 coder and the group 4 referee) were stopped by a model safeguard after writing their complete output files.
-- Exploratory kinetic model (section 6): `claude-opus-5-5`, in a side Claude Code session; it reads figures already in the evidence set and adds no rows.
+- Full blind audit (section 5, 2026-11-23): five blind coders and four referees, sub-agents of the orchestrator, on `claude-opus-5-5` except one coder that ran partly on `claude-opus-5` (5 of its 61 messages). Two of them (the group 3 coder and the group 4 referee) were stopped by a model safeguard after writing their complete output files. The neutral per-finding prompts the blind coders worked from (`state/blind_review/audit/items.json`) were written by a `claude-sonnet-5-5` sub-agent.
+- The challenge rules page was fetched and transcribed by a `claude-haiku-5-5` sub-agent; it read the page only and produced no rows.
+- Exploratory kinetic model (section 6): recorded at the time as `claude-opus-5-5`, in a side Claude Code session whose transcript is no longer on disk; it reads figures already in the evidence set and adds no rows.
+
+Models are read from the stored session and sub-agent transcripts (the `model` field of each assistant message), measured 2026-12-06; the app switched the session model part-way, so it is not one model throughout.
 
 ## 3. How papers were found
 
